@@ -15,10 +15,18 @@ docker exec -i <CONTAINER> mongorestore --archive --gzip < dump.gz
 ```
 docker run -i --network <NET> --rm mongo:4.4 mongodump --db <DB> --host <CONTAINER>:27017 --archive --gzip > dump_$(date '+%d-%m-%Y_%H-%M-%S').gz
 ```
+* using URI schema
+```
+docker run -i --rm mongo:4.4 mongodump --uri "mongodb+srv://foo:bar@mongodb.net/db-name" --archive --gzip > dump_$(date '+%d-%m-%Y_%H-%M-%S').gz
+```
 ```
 docker run -i --network <NET> --rm mongo:4.4 mongorestore --host <CONTAINER>:27017 --archive --gzip < dump.gz
 ```
 
+### transfer data using SSH
+```
+scp username@b:/path/origin/file /path/to/destination
+```
 
 based on 
 * https://stackoverflow.com/questions/4880874/how-do-i-create-a-mongodb-dump-of-my-database
